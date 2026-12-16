@@ -1,21 +1,31 @@
-<!doctype html><html><head><meta charset="utf-8"><style>
-@font-face{font-family:"Great Vibes";src:url("/assets/fonts/great-vibes-latin-400-normal.woff2")}
-@font-face{font-family:"CG";font-weight:500;src:url("/assets/fonts/cormorant-garamond-latin-500-normal.woff2")}
-@font-face{font-family:"CG";font-style:italic;src:url("/assets/fonts/cormorant-garamond-latin-400-italic.woff2")}
+<!doctype html><html><head><meta charset="utf-8">
+<!-- Source for assets/images/og-invitation.jpg (1200×630). Render at 1200×630 and save as JPEG. -->
+<style>
+@font-face{font-family:"Allura";src:url("assets/fonts/allura-latin-400-normal.woff2")}
+@font-face{font-family:"CG";font-weight:500;src:url("assets/fonts/cormorant-garamond-latin-500-normal.woff2")}
+@font-face{font-family:"CG";font-weight:400;font-style:italic;src:url("assets/fonts/cormorant-garamond-latin-400-italic.woff2")}
 *{margin:0;box-sizing:border-box}
-body{width:1200px;height:630px;position:relative;overflow:hidden;background:#E9D8BE;font-family:CG,serif}
-.l{position:absolute;left:0;top:0;width:430px;height:630px;background:#2a0a10 url(assets/images/bg-burgundy.webp) 50% 0/cover}
-.r{position:absolute;left:430px;top:0;right:0;bottom:0;background:url(assets/images/bg-beige.webp) 50% 46%/ 780px auto}
-.r::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(240,225,200,.0),rgba(200,160,110,.25))}
-.line{position:absolute;left:429px;top:0;bottom:0;width:2px;background:linear-gradient(#D9C08A,#B89A60,#D9C08A)}
-.frame{position:absolute;left:452px;right:22px;top:22px;bottom:22px;border:1.5px solid rgba(184,154,96,.85)}
-.c{position:absolute;left:430px;right:0;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#650E1C}
-.k{font-size:20px;letter-spacing:.5em;padding-left:.5em;text-transform:uppercase;color:#39251F;font-weight:500}
-.n{font-family:"Great Vibes";font-size:128px;line-height:1.02;margin-top:14px;color:#650E1C}
-.a{color:#B89A60;font-size:60px;font-family:"Great Vibes";line-height:.8;margin:0 14px}
-.d{margin-top:20px;font-size:28px;letter-spacing:.3em;padding-left:.3em;font-weight:500;color:#650E1C}
-.s{margin-top:12px;font-style:italic;font-size:24px;color:#39251F}
-.m{position:absolute;left:215px;top:315px;transform:translate(-50%,-50%);width:150px}
-</style></head><body><div class="l"></div><div class="r"></div><div class="line"></div><div class="frame"></div>
-<div class="c"><div class="k">The Wedding of</div><div class="n">Rishana <span class="a">&amp;</span> Hadi</div><div class="d">15 January 2027</div><div class="s">Keyath Garden · 6:00 PM</div></div>
+body{width:1200px;height:630px;position:relative;overflow:hidden;background:#2a0a10;font-family:CG,serif}
+.bg{position:absolute;inset:0;background:#2a0a10 url(assets/images/bg-burgundy.webp) 50% 22%/cover no-repeat}
+.shade{position:absolute;inset:0;background:radial-gradient(ellipse 58% 62% at 50% 52%,rgba(42,8,14,.7) 0%,rgba(42,8,14,.35) 58%,rgba(20,4,8,0) 100%)}
+.frame{position:absolute;inset:22px;border:1.5px solid rgba(217,192,138,.75)}
+.frame::after{content:"";position:absolute;inset:7px;border:1px solid rgba(217,192,138,.32)}
+.c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.k{font-weight:500;font-size:21px;letter-spacing:.55em;padding-left:.55em;text-transform:uppercase;color:#D9C08A}
+.n{margin-top:6px;font-family:Allura;font-size:150px;line-height:1.12;white-space:nowrap;
+   background:linear-gradient(180deg,#FFF7E2 0%,#E9D8BE 50%,#CBAC6E 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+   filter:drop-shadow(0 3px 18px rgba(0,0,0,.45));padding:0 .15em}
+.n span{font-size:.55em;margin:0 .12em;vertical-align:.18em}
+.orn{width:260px;height:28px;margin:8px 0 18px;color:#D9C08A}
+.d{font-weight:500;font-size:29px;letter-spacing:.32em;padding-left:.32em;color:#F3E6D1}
+.s{margin-top:10px;font-style:italic;font-size:26px;color:#D9C08A}
+</style></head><body>
+<div class="bg"></div><div class="shade"></div><div class="frame"></div>
+<div class="c">
+  <div class="k">The Wedding of</div>
+  <div class="n">Rishana <span>&amp;</span> Hadi</div>
+  <svg class="orn" viewBox="0 0 220 24"><g fill="none" stroke="currentColor" stroke-width="0.8" stroke-linecap="round"><path d="M6 12 H88" opacity="0.85"/><path d="M132 12 H214" opacity="0.85"/><path d="M80 12 L84 8.5 L88 12 L84 15.5Z"/><path d="M132 12 L136 8.5 L140 12 L136 15.5Z"/><path d="M110 3 L113.2 8.8 L119 12 L113.2 15.2 L110 21 L106.8 15.2 L101 12 L106.8 8.8Z"/><circle cx="110" cy="12" r="1.3" fill="currentColor" stroke="none"/></g></svg>
+  <div class="d">15 JANUARY 2027</div>
+  <div class="s">Keyath Garden &middot; 6:00 PM</div>
+</div>
 </body></html>

@@ -18,7 +18,8 @@ const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 window.scrollTo(0, 0);
 
-const WEDDING = Date.parse('2027-01-15T18:00:00+05:30'); // 6:00 PM IST
+const WEDDING = Date.parse('2027-01-15T18:00:00+05:30');     // 6:00 PM IST
+const WEDDING_END = Date.parse('2027-01-15T21:00:00+05:30'); // 9:00 PM IST, end of the event (matches the .ics)
 
 /* ------------------------------------------------------------------ */
 /* Ambient golden sparkles                                             */
@@ -253,6 +254,14 @@ function initScroll() {
     });
   });
 
+  // gold dividers on the section seams open out as they come into view
+  $$('.join').forEach((join) => {
+    const orn = $('.orn', join);
+    gsap.timeline({ scrollTrigger: { trigger: join, start: 'top 92%', once: true } })
+      .fromTo(join, { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.2, ease: 'power1.out' }, 0)
+      .fromTo(orn, { scaleX: 0.5 }, { scaleX: 1, duration: 1.4, ease: 'power2.out' }, 0);
+  });
+
   // slow floral parallax (backgrounds + rose cut-outs)
   $$('.sec-bg').forEach((bg) => {
     gsap.fromTo(bg, { yPercent: -3 }, {
@@ -284,29 +293,59 @@ function initScrollHint() {
 /* ------------------------------------------------------------------ */
 (function countdown() {
   const el = { d: $('#cd-d'), h: $('#cd-h'), m: $('#cd-m'), s: $('#cd-s') };
-  const box = $('#count'), done = $('#countDone'), foot = $('.count-foot');
+  const box = $('#count'), done = $('#countDone'), foot = $('.count-foot'), bridge = $('#countBridge');
   const pad = (n) => String(n).padStart(2, '0');
+  const TEXT_DAY = 'Today is the day!';
+  const TEXT_AFTER = 'Thank you for celebrating with us';
   let timer = null;
 
+  // Gentle tick on the seconds tile: the new number settles in from just above.
+  // Reduced-motion visitors keep a static number.
+  const canTick = !reduce && typeof el.s.animate === 'function';
+  function tick() {
+    if (!canTick || document.hidden) return;
+    el.s.animate(
+      [{ opacity: 0.25, transform: 'translateY(-0.2em)' }, { opacity: 1, transform: 'translateY(0)' }],
+      { duration: 520, easing: 'cubic-bezier(0.22, 0.61, 0.36, 1)' }
+    );
+  }
+
+  function showEnd(after) {
+    el.d.textContent = el.h.textContent = el.m.textContent = el.s.textContent = '00';
+    box.classList.add('is-done');
+    const text = after ? TEXT_AFTER : TEXT_DAY;
+    if (done.textContent !== text) done.textContent = text;
+    done.classList.toggle('is-after', after);
+    done.hidden = false;
+    if (bridge) bridge.hidden = true;
+    if (foot) foot.hidden = true;
+  }
+
   function render() {
-    const diff = WEDDING - Date.now();
-    if (diff <= 0) {
-      el.d.textContent = el.h.textContent = el.m.textContent = el.s.textContent = '00';
-      box.classList.add('is-done');
-      done.hidden = false;
-      if (foot) foot.hidden = true;
-      return false;
-    }
+    const now = Date.now();
+    const diff = WEDDING - now;
+    if (diff <= 0) { showEnd(now >= WEDDING_END); return false; }
     const t = Math.floor(diff / 1000);
     el.d.textContent = pad(Math.floor(t / 86400));
     el.h.textContent = pad(Math.floor((t % 86400) / 3600));
     el.m.textContent = pad(Math.floor((t % 3600) / 60));
-    el.s.textContent = pad(t % 60);
+    const s = pad(t % 60);
+    if (el.s.textContent !== s) {
+      const first = el.s.dataset.ready !== '1';
+      el.s.textContent = s;
+      el.s.dataset.ready = '1';
+      if (!first) tick();
+    }
     return true;
   }
   function loop() {
-    if (!render()) return;
-    timer = setTimeout(loop, 1000 - (Date.now() % 1000) + 8); // stay aligned to real seconds
+    clearTimeout(timer);
+    if (render()) {
+      timer = setTimeout(loop, 1000 - (Date.now() % 1000) + 8); // stay aligned to real seconds
+    } else if (Date.now() < WEDDING_END) {
+      // during the celebration: switch to the thank-you line once the event ends
+      timer = setTimeout(loop, Math.min(WEDDING_END - Date.now() + 50, 2147483000));
+    }
   }
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) { clearTimeout(timer); }
@@ -478,6 +517,18 @@ function initScrollHint() {
     if (status) status.textContent = 'Date revealed: Friday, 15 January 2027.';
     if (viaButton) { const cal = $('#calBtn'); if (cal) cal.focus({ preventScroll: true }); }
     sparkleBurst();
+    showCountdown();
+  }
+  // The countdown lives under the scratch card and opens out once the date is revealed
+  function showCountdown() {
+    const wrap = $('#countWrap');
+    if (!wrap || !wrap.hidden) return;
+    wrap.hidden = false;
+    if (reduce) { ScrollTrigger.refresh(); return; }
+    const cells = $$('.c-cell, .count-done, .count-bridge, .count-foot', wrap);
+    gsap.timeline({ delay: 0.5, onComplete: () => { gsap.set(wrap, { clearProps: 'height' }); ScrollTrigger.refresh(); } })
+      .fromTo(wrap, { height: 0 }, { height: 'auto', duration: 1.1, ease: 'power2.inOut' }, 0)
+      .fromTo(cells, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 1.1, stagger: 0.12, ease: 'power2.out' }, 0.35);
   }
   if (revealBtn) revealBtn.addEventListener('click', () => reveal(true));
 

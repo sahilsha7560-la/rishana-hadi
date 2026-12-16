@@ -15,15 +15,15 @@
   <meta property="og:site_name" content="Rishana &amp; Hadi" />
   <meta property="og:title" content="Rishana &amp; Hadi · Wedding Invitation" />
   <meta property="og:description" content="Friday, 15 January 2027 · 6:00 PM · Keyath Garden" />
-  <meta property="og:image" content="https://rishana-hadi.vercel.app/assets/images/og-invitation.jpg" />
+  <meta property="og:image" content="https://rishana-hadi.vercel.app/assets/images/og-invitation.jpg?v=2" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Rishana &amp; Hadi — wedding invitation, 15 January 2027, in royal burgundy and champagne beige" />
+  <meta property="og:image:alt" content="Rishana &amp; Hadi — wedding invitation, 15 January 2027, in royal burgundy and gold" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Rishana &amp; Hadi · Wedding Invitation" />
   <meta name="twitter:description" content="Friday, 15 January 2027 · 6:00 PM · Keyath Garden" />
-  <meta name="twitter:image" content="https://rishana-hadi.vercel.app/assets/images/og-invitation.jpg" />
+  <meta name="twitter:image" content="https://rishana-hadi.vercel.app/assets/images/og-invitation.jpg?v=2" />
   <meta name="twitter:image:alt" content="Rishana &amp; Hadi — wedding invitation, 15 January 2027" />
 
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
@@ -40,6 +40,7 @@
 
   <link rel="preload" as="image" href="assets/images/bg-burgundy.webp" type="image/webp" fetchpriority="high" />
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/great-vibes-latin-400-normal.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/allura-latin-400-normal.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/cormorant-garamond-latin-400-normal.woff2" crossorigin />
   <link rel="stylesheet" href="css/style.css" />
   <noscript><style>.gate{display:none!important}html{overflow:auto!important}</style></noscript>
@@ -130,7 +131,7 @@
   <main class="col" id="top">
 
     <!-- ═════════ 1 · INVITATION ═════════ -->
-    <section class="sec sec--beige sec--hero" id="invite" aria-labelledby="hero-names">
+    <section class="sec sec--beige sec--hero fade-b" id="invite" aria-labelledby="hero-names">
       <div class="sec-bg" aria-hidden="true"></div>
       <div class="sparkle-field" data-sparkles="9" aria-hidden="true"></div>
       <div class="body" data-hero>
@@ -148,6 +149,8 @@
         <span>Scroll</span><i aria-hidden="true"></i>
       </a>
     </section>
+
+    <div class="join" aria-hidden="true"><svg class="orn" focusable="false"><use href="#orn" /></svg></div>
 
     <!-- ═════════ 2 · BRIDE & GROOM ═════════ -->
     <section class="sec sec--paper sec--couple" id="couple" aria-labelledby="couple-title">
@@ -177,8 +180,27 @@
       </div>
     </section>
 
-    <!-- ═════════ 3 · SAVE THE DATE ═════════ -->
-    <section class="sec sec--beige sec--flip sec--date" id="date" aria-labelledby="date-title">
+    <div class="join" aria-hidden="true"><svg class="orn" focusable="false"><use href="#orn" /></svg></div>
+
+    <!-- ═════════ 3 · QURAN VERSE (Ar-Rum 30:21) ═════════ -->
+    <section class="sec sec--burg sec--flip sec--verse" id="verse" aria-labelledby="verse-title">
+      <div class="sec-bg" aria-hidden="true"></div>
+      <div class="velvet" aria-hidden="true"></div>
+      <div class="sparkle-field" data-sparkles="8" aria-hidden="true"></div>
+      <div class="body" data-group data-stagger=".3">
+        <h2 class="sr-only" id="verse-title">Surah Ar-Rum, verse 21</h2>
+        <svg class="verse-star rv" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 0 13.6 10.4 24 12 13.6 13.6 12 24 10.4 13.6 0 12 10.4 10.4Z" fill="currentColor" /></svg>
+        <p class="ar ar--verse rv" lang="ar" dir="rtl">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p>
+        <svg class="orn rv" aria-hidden="true" focusable="false"><use href="#orn" /></svg>
+        <p class="verse-en rv">&ldquo;And among His signs is this: He created for you mates from among yourselves, that you may find tranquility in them, and He placed between you affection and mercy.&rdquo;</p>
+        <p class="verse-src rv">SURAH AR-RUM &middot; 30:21</p>
+      </div>
+    </section>
+
+    <div class="join" aria-hidden="true"><svg class="orn" focusable="false"><use href="#orn" /></svg></div>
+
+    <!-- ═════════ 4 · SAVE THE DATE + COUNTDOWN ═════════ -->
+    <section class="sec sec--beige sec--flip sec--date fade-b" id="date" aria-labelledby="date-title">
       <div class="sec-bg" aria-hidden="true"></div>
       <div class="body" data-group data-stagger=".22">
         <h2 class="script-h rv" id="date-title">Save the Date</h2>
@@ -197,6 +219,17 @@
           </div>
           <button type="button" class="text-btn" id="revealBtn">Or reveal the date</button>
           <p class="sr-only" id="scratchStatus" role="status"></p>
+          <div class="count-wrap" id="countWrap" hidden>
+            <div class="count" id="count" role="timer" aria-label="Time remaining until the wedding, 15 January 2027, 6:00 PM IST">
+              <div class="c-cell"><b id="cd-d">00</b><span>Days</span></div>
+              <div class="c-cell"><b id="cd-h">00</b><span>Hours</span></div>
+              <div class="c-cell"><b id="cd-m">00</b><span>Minutes</span></div>
+              <div class="c-cell"><b id="cd-s">00</b><span>Seconds</span></div>
+            </div>
+            <p class="count-done" id="countDone" role="status" hidden>Today is the day!</p>
+            <p class="count-bridge" id="countBridge">Until we celebrate together</p>
+            <p class="count-foot">Friday, 15 January 2027 &middot; 6:00 PM</p>
+          </div>
         </div>
 
         <a class="btn btn--burg rv" id="calBtn" href="assets/rishana-hadi-wedding.ics" download="Rishana-and-Hadi-Wedding.ics">
@@ -206,25 +239,7 @@
       </div>
     </section>
 
-    <!-- ═════════ 4 · COUNTDOWN ═════════ -->
-    <section class="sec sec--burg sec--count" id="countdown" aria-labelledby="count-title">
-      <div class="sec-bg" aria-hidden="true"></div>
-      <div class="velvet" aria-hidden="true"></div>
-      <div class="sparkle-field" data-sparkles="10" aria-hidden="true"></div>
-      <div class="body" data-group data-stagger=".25">
-        <h2 class="script-h rv" id="count-title">Counting Down to Forever</h2>
-        <svg class="orn rv" aria-hidden="true" focusable="false"><use href="#orn" /></svg>
-
-        <div class="count rv" id="count" role="timer" aria-label="Time remaining until the wedding, 15 January 2027, 6:00 PM IST">
-          <div class="c-cell"><b id="cd-d">00</b><span>Days</span></div>
-          <div class="c-cell"><b id="cd-h">00</b><span>Hours</span></div>
-          <div class="c-cell"><b id="cd-m">00</b><span>Minutes</span></div>
-          <div class="c-cell"><b id="cd-s">00</b><span>Seconds</span></div>
-        </div>
-        <p class="count-done" id="countDone" role="status" hidden>Today is the day!</p>
-        <p class="count-foot rv">Friday, 15 January 2027 &middot; 6:00 PM</p>
-      </div>
-    </section>
+    <div class="join" aria-hidden="true"><svg class="orn" focusable="false"><use href="#orn" /></svg></div>
 
     <!-- ═════════ 5 · WEDDING EVENT & VENUE ═════════ -->
     <section class="sec sec--paper sec--event" id="events" aria-labelledby="event-title">
@@ -255,8 +270,10 @@
       </div>
     </section>
 
+    <div class="join" aria-hidden="true"><svg class="orn" focusable="false"><use href="#orn" /></svg></div>
+
     <!-- ═════════ 6 · NIKKAH DUA & BLESSINGS ═════════ -->
-    <section class="sec sec--ivory sec--bless" id="blessings" aria-labelledby="bless-title">
+    <section class="sec sec--ivory sec--bless fade-t" id="blessings" aria-labelledby="bless-title">
       <div class="body" data-group data-stagger=".3">
         <div class="bless-card">
           <img class="rose rose--cr-tl" src="assets/images/rose-cream-a.webp" alt="" width="248" height="264" loading="lazy" decoding="async" data-speed="-8" />
@@ -273,6 +290,8 @@
         </div>
       </div>
     </section>
+
+    <div class="join" aria-hidden="true"><svg class="orn" focusable="false"><use href="#orn" /></svg></div>
 
     <!-- ═════════ 7 · CLOSING ═════════ -->
     <section class="sec sec--burg sec--close" id="closing" aria-labelledby="close-line">

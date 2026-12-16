@@ -470,18 +470,6 @@ p, h1, h2 { margin: 0; }
 .music-btn[aria-pressed="true"]::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 1px solid var(--gold); opacity: 0; animation: ring 3.2s ease-out infinite; }
 @keyframes ring { 0% { transform: scale(0.85); opacity: 0.7; } 100% { transform: scale(1.25); opacity: 0; } }
 
-  position: fixed; z-index: 30; bottom: 0; left: 0; right: 0; margin: 0 auto;
-  width: var(--col); padding-bottom: var(--safe-b);
-  background: rgba(233, 216, 190, 0.96);
-  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-  border-top: 1px solid var(--gold);
-  box-shadow: 0 -10px 30px -18px rgba(57, 11, 19, 0.5);
-}
-  position: relative; display: flex; align-items: center; justify-content: center; height: var(--nav-h);
-  font-family: var(--f-serif); font-weight: 500; font-size: clamp(0.6rem, 2.9vw, 0.76rem); letter-spacing: 0.14em; padding-left: 0.14em; text-transform: uppercase; text-decoration: none; white-space: nowrap;
-  color: rgba(57, 37, 31, 0.72); transition: color 0.5s var(--ease);
-}
-
 /* ---------- Small / short screens ---------- */
 @media (max-width: 359px) {
   .gate-kicker { letter-spacing: 0.4em; }
@@ -538,3 +526,109 @@ p, h1, h2 { margin: 0; }
 .ev-venue { margin-top: 1em; }
 
 .gate.is-opening .door::after { opacity: 1; }
+
+/* ==========================================================================
+   SEAMS — soft fades between sections + the same gold divider on every join
+   Each floral plate fades into the colour of the section next to it, so the
+   page reads as one continuous scroll. --ft / --fb are the neighbour's colour
+   as an "r g b" triplet; --fth / --fbh are the fade heights.
+   ========================================================================== */
+.fade-t::before, .fade-b::after {
+  content: ""; position: absolute; left: 0; right: 0; z-index: 1; pointer-events: none;
+}
+.fade-t::before {
+  top: 0; height: var(--fth, 120px);
+  background: linear-gradient(180deg,
+    rgb(var(--ft) / 1) 0%, rgb(var(--ft) / 0.94) 12%, rgb(var(--ft) / 0.8) 26%, rgb(var(--ft) / 0.58) 42%,
+    rgb(var(--ft) / 0.36) 58%, rgb(var(--ft) / 0.17) 74%, rgb(var(--ft) / 0.05) 88%, rgb(var(--ft) / 0) 100%);
+}
+.fade-b::after {
+  bottom: 0; height: var(--fbh, 120px);
+  background: linear-gradient(0deg,
+    rgb(var(--fb) / 1) 0%, rgb(var(--fb) / 0.94) 12%, rgb(var(--fb) / 0.8) 26%, rgb(var(--fb) / 0.58) 42%,
+    rgb(var(--fb) / 0.36) 58%, rgb(var(--fb) / 0.17) 74%, rgb(var(--fb) / 0.05) 88%, rgb(var(--fb) / 0) 100%);
+}
+/* neighbour colours, sampled from the paper, ivory and floral plates at each seam */
+.sec--hero  { --fb: 226 207 178; --fbh: clamp(56px, 16cqi, 80px); }           /* → champagne paper */
+.sec--date  { --fb: 226 207 178; --fbh: clamp(56px, 16cqi, 80px); }           /* beige plate → paper */
+.sec--bless { --ft: 223 202 170; --fth: clamp(56px, 16cqi, 80px); }           /* paper → ivory */
+
+.join {
+  --ow: min(52cqi, 220px);
+  position: relative; z-index: 5; height: 0; pointer-events: none;
+}
+.join .orn {
+  position: absolute; left: 0; right: 0; top: -12px; width: var(--ow); height: 24px; margin: 0 auto;
+  color: var(--gold);
+}
+/* faint hairlines carry the divider's own lines out towards the column edges */
+.join::before, .join::after {
+  content: ""; position: absolute; top: -0.5px; height: 1px; opacity: 0.55;
+}
+.join::before { left: 5cqi; right: calc(50% + var(--ow) * 0.473); background: linear-gradient(90deg, rgba(184, 154, 96, 0), var(--gold)); }
+.join::after  { right: 5cqi; left: calc(50% + var(--ow) * 0.473); background: linear-gradient(270deg, rgba(184, 154, 96, 0), var(--gold)); }
+.sec--hero .scroll-ind { bottom: calc(var(--nav-h) + var(--safe-b) + 26px); }
+
+/* ==========================================================================
+   COUNTDOWN — bridge line, quiet ending
+   ========================================================================== */
+.count-bridge {
+  margin-top: clamp(24px, 6.6cqi, 36px);
+  font-style: italic; font-weight: 400; font-size: clamp(1.12rem, 5.1cqi, 1.45rem); line-height: 1.4;
+  color: var(--champ);
+}
+.count-foot {
+  margin-top: 0.75em; font-style: normal; font-weight: 500; text-transform: uppercase;
+  font-size: clamp(0.7rem, 3.2cqi, 0.88rem); letter-spacing: 0.26em; padding-left: 0.26em;
+  color: var(--gold-hi); opacity: 1;
+}
+.count-done.is-after {
+  max-width: 15em; font-family: var(--f-serif); font-style: italic; font-weight: 400;
+  font-size: clamp(1.4rem, 6.6cqi, 1.9rem); line-height: 1.5; text-wrap: balance;
+}
+
+/* ---------- 5b · Quran verse (Ar-Rum 30:21) ---------- */
+.sec--verse .body { max-width: 24rem; }
+.verse-star { width: clamp(22px, 7cqi, 30px); height: clamp(22px, 7cqi, 30px); color: var(--gold-hi); filter: drop-shadow(0 0 10px rgba(217, 192, 138, 0.45)); }
+.ar--verse {
+  margin-top: clamp(22px, 6.4cqi, 34px);
+  font-size: clamp(1.6rem, 7.6cqi, 2.25rem); line-height: 2.15; color: var(--gold-hi);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
+}
+.sec--verse .orn { margin: clamp(16px, 4.8cqi, 26px) auto; }
+.verse-en {
+  font-style: italic; font-weight: 400; font-size: clamp(1.1rem, 4.9cqi, 1.38rem); line-height: 1.65;
+  color: var(--champ); text-wrap: balance;
+}
+.verse-src {
+  margin-top: clamp(20px, 6cqi, 30px); font-weight: 500;
+  font-size: clamp(0.68rem, 3cqi, 0.82rem); letter-spacing: 0.32em; padding-left: 0.32em; color: var(--gold-hi);
+}
+
+/* ---------- Countdown inside Save the Date (appears once the date is revealed) ---------- */
+.sec--date { padding-top: max(15svh, 96px); }
+.scratch-card.is-revealed ~ .text-btn { display: none; }
+.count-wrap { width: min(86cqi, 25.5rem); margin-top: clamp(22px, 6.4cqi, 32px); display: flex; flex-direction: column; align-items: center; overflow: hidden; }
+.count-wrap[hidden] { display: none; }
+.count-wrap .count { width: 100%; max-width: none; }
+.sec--date .count-bridge { margin-top: clamp(18px, 5cqi, 26px); color: var(--royal); }
+.sec--date .count-foot { color: var(--royal); opacity: 0.85; }
+.sec--date .count-done {
+  background: none; -webkit-text-fill-color: var(--royal); color: var(--royal); filter: none;
+  text-shadow: 0 1px 0 rgba(255, 246, 228, 0.5);
+}
+
+/* ==========================================================================
+   NAME FONTS — Allura for the script names, Marcellus SC for the capital names
+   ========================================================================== */
+@font-face { font-family: "Allura"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("../assets/fonts/allura-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Marcellus SC"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("../assets/fonts/marcellus-sc-latin-400-normal.woff2") format("woff2"); }
+:root { --f-names: "Allura", "Great Vibes", cursive; }
+
+.gate-names, .names, .close-names, .names .amp-gold, .close-names .amp-gold { font-family: var(--f-names); }
+.gn { font-size: clamp(4rem, 25.5cqi, 7rem); }
+.nm { font-size: clamp(4.1rem, 24cqi, 6.8rem); }
+.close-names { font-size: clamp(2.7rem, 13.4cqi, 4.1rem); }
+.pname { font-family: "Marcellus SC", "Cinzel", "Cormorant Garamond", Georgia, serif; font-weight: 400; letter-spacing: 0.08em; padding-left: 0.08em; }
