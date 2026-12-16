@@ -179,11 +179,12 @@ function gateIntro() {
 
 function heroIn() {
   const sec = $('#invite');
-  const q = $('.quote', sec), nm = $$('[data-name]', sec), amp = $('.amp-gold', sec);
+  const bis = $('.bismillah', sec), q = $('.quote', sec), nm = $$('[data-name]', sec), amp = $('.amp-gold', sec);
   const orn = $('.orn', sec), date = $('.date-line', sec), hint = $('.scroll-ind', sec);
-  if (reduce) { gsap.set([q, amp, orn, date, hint], { opacity: 1 }); return; }
+  if (reduce) { gsap.set([bis, q, amp, orn, date, hint], { opacity: 1 }); return; }
   const tl = gsap.timeline({ defaults: { ease: 'power2.out' } });
-  tl.fromTo(q, { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 1.6 }, 0)
+  tl.fromTo(bis, { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 1.4 }, 0)
+    .fromTo(q, { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 1.6 }, 0.3)
     .fromTo(nm[0], { opacity: 0, clipPath: 'inset(-40% 100% -40% -12%)' }, { opacity: 1, clipPath: 'inset(-40% -12% -40% -12%)', duration: 2.2, ease: 'power2.inOut' }, 0.45)
     .fromTo(amp, { autoAlpha: 0, scale: 0.85 }, { autoAlpha: 1, scale: 1, duration: 1.2 }, 1.5)
     .fromTo(nm[1], { opacity: 0, clipPath: 'inset(-40% 100% -40% -12%)' }, { opacity: 1, clipPath: 'inset(-40% -12% -40% -12%)', duration: 1.8, ease: 'power2.inOut' }, 1.75)
@@ -224,14 +225,18 @@ function openInvitation() {
     return;
   }
 
+  gate.classList.add('is-opening');
+  // Double doors part from the centre, revealing the champagne invitation behind them
   const tl = gsap.timeline({ onComplete: finishOpen });
-  tl.to('.gate-in', { autoAlpha: 0, y: -14, duration: 1.0, ease: 'power2.in' }, 0)
-    .to('.gate-bg', { scale: 1.1, duration: 2.6, ease: 'power1.inOut' }, 0)
-    .to('.wash', { clipPath: 'circle(150% at 50% 84%)', duration: 2.0, ease: 'power2.inOut' }, 0.2)
-    .to(gate, { autoAlpha: 0, duration: 1.0, ease: 'power1.out' }, 1.9)
-    .add(() => { showChrome(); Petals.start(); }, 2.0)
-    .add(() => { heroIn(); }, 1.95)
-    .add(() => { root.classList.remove('is-locked'); }, 2.4);
+  tl.to('.gate-in', { autoAlpha: 0, y: -12, duration: 0.9, ease: 'power2.in' }, 0)
+    .to('.seam', { autoAlpha: 1, duration: 0.5 }, 0.3)
+    .to('.seam', { autoAlpha: 0, duration: 0.8 }, 1.0)
+    .to('.door--l', { xPercent: -100, duration: 2.5, ease: 'power3.inOut' }, 0.75)
+    .to('.door--r', { xPercent: 100, duration: 2.5, ease: 'power3.inOut' }, 0.75)
+    .fromTo('#invite .sec-bg', { scale: 1.1 }, { scale: 1, duration: 3.4, ease: 'power2.out' }, 0.75)
+    .add(() => { showChrome(); Petals.start(); heroIn(); }, 2.0)
+    .add(() => { root.classList.remove('is-locked'); }, 2.6)
+    .to(gate, { autoAlpha: 0, duration: 0.2 }, 3.3);
 }
 openBtn.addEventListener('click', openInvitation);
 

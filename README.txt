@@ -16,6 +16,4 @@ Files
 Things to edit later
   * Countdown target ........ js/script.js  ->  const WEDDING = Date.parse('2027-01-15T18:00:00+05:30')
   * Calendar times/venue .... assets/rishana-hadi-wedding.ics (DTSTART/DTEND are UTC: 18:00 IST = 12:30Z)
-  * Social preview .......... og:image / twitter:image in index.html are RELATIVE because no domain was
-    supplied. Once you have the real address, change them to
-    https://YOUR-DOMAIN/assets/images/og-invitation.jpg (WhatsApp, Facebook and X need an absolute URL).
+  * Social preview .......... og:image, og:url and canonical point to https://rishana-hadi.vercel.app/ (change in index.html if the domain changes).
