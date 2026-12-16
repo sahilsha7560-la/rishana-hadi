@@ -632,3 +632,5 @@ p, h1, h2 { margin: 0; }
 .nm { font-size: clamp(4.1rem, 24cqi, 6.8rem); }
 .close-names { font-size: clamp(2.7rem, 13.4cqi, 4.1rem); }
 .pname { font-family: "Marcellus SC", "Cinzel", "Cormorant Garamond", Georgia, serif; font-weight: 400; letter-spacing: 0.08em; padding-left: 0.08em; }
+.pname { font-family: var(--f-names); font-weight: 400; text-transform: none; letter-spacing: 0; padding: 0 0.12em;
+  font-size: clamp(2.2rem, 11.2cqi, 3.2rem); line-height: 1.15; margin-top: 0.15em; }
