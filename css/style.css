@@ -625,6 +625,6 @@ p, h1, h2 { margin: 0; }
 /* clearly capital M in the groom's name (Allura's M reads like a lowercase m) */
 @font-face { font-family: "Pinyon Script"; font-weight: 400; font-style: normal; font-display: swap;
   src: url("../assets/fonts/pinyon-script-latin-400-normal.woff2") format("woff2"); unicode-range: U+004D; }
-.cap-m { font-family: "Great Vibes", var(--f-names); font-size: 0.72em; line-height: 0; padding: 0 0.04em; }
+.cap-m { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 500; font-size: 0.93em; line-height: 0; padding: 0 0.03em; }
 /* smaller names on the opening screen */
 .gn { font-size: clamp(3.2rem, 19.5cqi, 5.4rem); }
