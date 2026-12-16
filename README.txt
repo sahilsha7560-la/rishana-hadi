@@ -9,7 +9,7 @@ Files
   js/script.js          opening gate, music, petals, scratch card, countdown, nav, GSAP
   js/gsap.min.js, js/ScrollTrigger.min.js   (reused from the reference project)
   assets/fonts          Allura (script names), Marcellus SC (capital names), Great Vibes (headings), Cinzel (fallback), Cormorant Garamond (+ Latin-Extended slice for ā/ī), Amiri (Arabic)
-  assets/audio          invitation-song.mp3 (reused from the reference project)
+  assets/audio          invitation-song-v2.mp3 (the invitation music; renamed on each change so phones do not replay a cached copy)
   assets/images         bg-burgundy.webp, bg-beige.webp, rose cut-outs, paper grain, og-invitation.jpg, icons
   assets/rishana-hadi-wedding.ics   calendar event (15 Jan 2027, 6-9 PM IST, Keyath Garden)
 
