@@ -625,6 +625,22 @@ p, h1, h2 { margin: 0; }
 /* clearly capital M in the groom's name (Allura's M reads like a lowercase m) */
 @font-face { font-family: "Pinyon Script"; font-weight: 400; font-style: normal; font-display: swap;
   src: url("../assets/fonts/pinyon-script-latin-400-normal.woff2") format("woff2"); unicode-range: U+004D; }
-.cap-m { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 500; font-size: 0.93em; line-height: 0; padding: 0 0.03em; }
+.cap-m { font-family: "Pinyon Script", var(--f-names); font-style: normal; font-weight: 400; font-size: 0.81em; line-height: 0; padding: 0 0.05em; }
 /* smaller names on the opening screen */
 .gn { font-size: clamp(3.2rem, 19.5cqi, 5.4rem); }
+
+/* hero names a little smaller */
+.nm { font-size: clamp(3.3rem, 19.5cqi, 5.4rem); }
+.amp-gold { font-size: clamp(1.6rem, 8.2cqi, 2.5rem); }
+.close-names .amp-gold { font-size: 0.64em; }
+
+/* closing — thank-you line under the quote */
+.close-thanks {
+  font-family: var(--f-names); font-size: clamp(2.2rem, 10.5cqi, 3.2rem); line-height: 1.2; margin-bottom: 0.1em;
+  background: linear-gradient(180deg, #FFF7E2 0%, #E9D8BE 48%, #CBAC6E 100%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+  filter: drop-shadow(0 2px 14px rgba(0, 0, 0, 0.35)); padding: 0 0.1em;
+}
+
+/* closing names a little smaller */
+.close-names { font-size: clamp(2.2rem, 10.8cqi, 3.3rem); }
