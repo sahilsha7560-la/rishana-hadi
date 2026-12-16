@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Rishana and Hadi//Wedding Invitation//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:rishana-hadi-wedding-20270115@invitation
+DTSTAMP:20261216T060000Z
+DTSTART:20270115T123000Z
+DTEND:20270115T153000Z
+SUMMARY:Wedding of Rishana & Hadi
+LOCATION:Keyath Garden
+DESCRIPTION:With the blessings of Almighty Allah\, we joyfully invite you to the wedding of Rishana & Hadi.\nFriday\, 15 January 2027\, 6:00 PM – 9:00 PM IST\nDirections: https://share.google/2wHadD756OsTnodSS
+URL:https://share.google/2wHadD756OsTnodSS
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Wedding of Rishana & Hadi today at 6:00 PM · Keyath Garden
+END:VALARM
+END:VEVENT
+END:VCALENDAR
