@@ -160,7 +160,6 @@ const Petals = (function () {
 const gate = $('#gate');
 const openBtn = $('#openBtn');
 const main = $('#top');
-const nav = $('#nav');
 let opened = false;
 
 function gateIntro() {
@@ -194,11 +193,8 @@ function heroIn() {
 }
 
 function showChrome() {
-  nav.hidden = false;
   musicBtn.hidden = false;
   if (!reduce) {
-    gsap.fromTo(nav, { yPercent: 100 }, { yPercent: 0, duration: 1.1, ease: 'power3.out', clearProps: 'transform' });
-    // nav is centred with translateX(-50%) in CSS; yPercent works with it because GSAP merges transforms
     gsap.fromTo(musicBtn, { autoAlpha: 0, scale: 0.8 }, { autoAlpha: 1, scale: 1, duration: 1, delay: 0.3, ease: 'back.out(1.6)' });
   }
 }
@@ -241,7 +237,7 @@ function openInvitation() {
 openBtn.addEventListener('click', openInvitation);
 
 /* ------------------------------------------------------------------ */
-/* Scroll reveals, parallax, navigation                                */
+/* Scroll reveals, parallax                                            */
 /* ------------------------------------------------------------------ */
 function initScroll() {
   if (reduce) return;
@@ -273,29 +269,14 @@ function initScroll() {
   });
 }
 
-function initNav() {
-  const groups = { invite: ['invite', 'couple'], date: ['date', 'countdown'], events: ['events'], blessings: ['blessings', 'closing'] };
-  const links = $$('a[data-target]', nav);
-  const setActive = (key) => links.forEach((a) => a.setAttribute('aria-current', String(a.dataset.target === key)));
-  setActive('invite');
-
-  Object.keys(groups).forEach((key) => {
-    groups[key].forEach((id) => {
-      ScrollTrigger.create({
-        trigger: '#' + id, start: 'top 55%', end: 'bottom 55%',
-        onToggle: (self) => { if (self.isActive) setActive(key); },
-      });
-    });
-  });
-
-  const go = (id) => { const t = document.getElementById(id); if (t) t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); };
-  nav.addEventListener('click', (e) => {
-    const a = e.target.closest('a[data-target]');
-    if (!a) return;
-    e.preventDefault(); go(a.dataset.target); setActive(a.dataset.target);
-  });
+function initScrollHint() {
   const hint = $('.scroll-ind');
-  if (hint) hint.addEventListener('click', (e) => { e.preventDefault(); go('couple'); });
+  if (!hint) return;
+  hint.addEventListener('click', (e) => {
+    e.preventDefault();
+    const t = document.getElementById('couple');
+    if (t) t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  });
 }
 
 /* ------------------------------------------------------------------ */
@@ -522,11 +503,10 @@ function initNav() {
 /* ------------------------------------------------------------------ */
 function boot() {
   main.inert = true;           // keep the page behind the gate out of the tab order until it opens
-  nav.hidden = true;
   setMusicUi(false);
   initSparkles();
   initScroll();
-  initNav();
+  initScrollHint();
   const start = () => gateIntro();
   if (document.fonts && document.fonts.ready) {
     let fired = false;
