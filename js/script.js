@@ -517,18 +517,6 @@ function initScrollHint() {
     if (status) status.textContent = 'Date revealed: Friday, 15 January 2027.';
     if (viaButton) { const cal = $('#calBtn'); if (cal) cal.focus({ preventScroll: true }); }
     sparkleBurst();
-    showCountdown();
-  }
-  // The countdown lives under the scratch card and opens out once the date is revealed
-  function showCountdown() {
-    const wrap = $('#countWrap');
-    if (!wrap || !wrap.hidden) return;
-    wrap.hidden = false;
-    if (reduce) { ScrollTrigger.refresh(); return; }
-    const cells = $$('.c-cell, .count-done, .count-bridge, .count-foot', wrap);
-    gsap.timeline({ delay: 0.5, onComplete: () => { gsap.set(wrap, { clearProps: 'height' }); ScrollTrigger.refresh(); } })
-      .fromTo(wrap, { height: 0 }, { height: 'auto', duration: 1.1, ease: 'power2.inOut' }, 0)
-      .fromTo(cells, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 1.1, stagger: 0.12, ease: 'power2.out' }, 0.35);
   }
   if (revealBtn) revealBtn.addEventListener('click', () => reveal(true));
 
