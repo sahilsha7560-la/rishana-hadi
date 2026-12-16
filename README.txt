@@ -8,7 +8,7 @@ Files
   css/style.css         design system + sections
   js/script.js          opening gate, music, petals, scratch card, countdown, nav, GSAP
   js/gsap.min.js, js/ScrollTrigger.min.js   (reused from the reference project)
-  assets/fonts          Great Vibes, Cormorant Garamond (+ Latin-Extended slice for ā/ī), Amiri (Arabic)
+  assets/fonts          Great Vibes, Cinzel (names), Cormorant Garamond (+ Latin-Extended slice for ā/ī), Amiri (Arabic)
   assets/audio          invitation-song.mp3 (reused from the reference project)
   assets/images         bg-burgundy.webp, bg-beige.webp, rose cut-outs, paper grain, og-invitation.jpg, icons
   assets/rishana-hadi-wedding.ics   calendar event (15 Jan 2027, 6-9 PM IST, Keyath Garden)

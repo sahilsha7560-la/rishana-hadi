@@ -36,6 +36,10 @@
   src: url("../assets/fonts/cormorant-garamond-latin-ext-400-italic.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 
+/* Cinzel — refined Roman capitals for the bride and groom names */
+@font-face { font-family: "Cinzel"; font-weight: 500; font-style: normal; font-display: swap;
+  src: url("../assets/fonts/cinzel-latin-500-normal.woff2") format("woff2"); }
+
 /* Amiri — highly legible Naskh calligraphy for the Arabic blessing */
 @font-face { font-family: "Amiri"; font-weight: 400; font-style: normal; font-display: swap;
   src: url("../assets/fonts/amiri-arabic-400-normal.woff2") format("woff2");
@@ -314,7 +318,7 @@ p, h1, h2 { margin: 0; }
 .sec--couple .rose--tl { top: -7cqi; left: -10cqi; width: 36cqi; rotate: -14deg; }
 .sec--couple .rose--br { right: -9cqi; bottom: calc(var(--nav-h) + var(--safe-b) - 11cqi); width: 42cqi; rotate: 8deg; }
 .person { display: flex; flex-direction: column; align-items: center; }
-.pname { margin-top: 0.12em; font-family: var(--f-script); font-weight: 400; font-size: clamp(2.3rem, 12cqi, 3.6rem); line-height: 1.2; color: var(--royal); white-space: nowrap; }
+.pname { margin-top: 0.55em; font-family: "Cinzel", "Cormorant Garamond", Georgia, serif; font-weight: 500; font-size: clamp(1.3rem, 7.2cqi, 2rem); line-height: 1.25; letter-spacing: 0.1em; padding-left: 0.1em; color: var(--royal); white-space: nowrap; }
 .rel { margin-top: 0.1em; font-style: italic; font-weight: 400; font-size: clamp(1rem, 4.3cqi, 1.25rem); color: var(--ink-soft); }
 .parents { margin-top: 0.35em; font-weight: 500; font-size: clamp(1.12rem, 5.1cqi, 1.5rem); line-height: 1.45; color: var(--ink); text-wrap: balance; }
 .parents span { white-space: nowrap; }
